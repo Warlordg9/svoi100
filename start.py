@@ -95,6 +95,50 @@ def setup(build, auto=False):
     STAMP.write_text(json.dumps({"hash": checksum, "build": build}))
 
 
+def typed_path(message):
+    value = input(message).strip().strip('"').strip("'")
+    if not value:
+        raise ValueError("Укажите путь к файлу или папке.")
+    if os.name != "nt":
+        value = value.replace("\\ ", " ")
+    path = Path(value).expanduser()
+    return str((path if path.is_absolute() else ROOT / path).resolve())
+
+
+def training_menu(resume):
+    """Keep long runs deliberate. Only a fixed profile and a valid checkpoint can be used."""
+    opts = []
+    step = 0
+    if resume:
+        folder = typed_path("Ваша папка запуска с подпапкой story: ")
+        launch(["checkpoints", folder])
+        step = int(input("Шаг, для которого у всех участников совпадает хеш: ").strip())
+        if step <= 0:
+            raise ValueError("Для продолжения нужен номер сохранённого шага.")
+        opts += ["--resume", str(step), "--out", folder]
+    count = input("Всего компьютеров, включая ваш [2]: ").strip() or "2"
+    launch(["plan", "train", "--nodes", count])
+    print("План показывает весь профиль. Для старта нужны подготовленные рассказы (пункт 6).")
+    schedule = json.loads((ROOT / "config/train.json").read_text(encoding="utf-8"))
+    next_step = step + schedule["checkpoint_every"]
+    if next_step < schedule["steps"]:
+        choice = input(f"1 — до снимка {next_step}, 2 — до конца, Enter — отменить: ").strip()
+        if choice == "1":
+            opts += ["--stop-at", str(next_step)]
+        elif choice != "2":
+            print("Отменено.")
+            return
+    elif input("Продолжить до конца? [да/y] ").strip().lower() not in ("да", "y", "yes"):
+        print("Отменено.")
+        return
+    ip = input("Ваш IPv4 из приложения Tailscale [найти через CLI]: ").strip()
+    launch(
+        ["host", "--network", "tailscale", "--profile", "train", "--nodes", count]
+        + (["--ip", ip] if ip else [])
+        + opts
+    )
+
+
 def menu():
     print("\nСВОЙ 100    Один проект · несколько компьютеров\n")
     print("  1  Проверить компьютер и запустить два мини-узла здесь")
@@ -106,19 +150,15 @@ def menu():
     print("  7  Создать комнату для замера на 100 млн параметров")
     print("  8  Одиночный контроль на 100 млн параметров")
     print("  9  Создать короткую комнату на 100 млн без скачивания рассказов")
+    print(" 10  Начать длинное обучение в Tailscale, с остановкой на снимке или до конца")
+    print(" 11  Продолжить длинное обучение как организатор")
     print("  0  Выйти\n")
     choice = input("Номер действия: ").strip()
     if choice == "1":
         launch(["doctor"])
         launch(["demo"])
     elif choice == "2":
-        file = (
-            input("Перетащите файл приглашения сюда или укажите его путь: ")
-            .strip()
-            .strip('"')
-            .strip("'")
-        )
-        launch(["join", str(Path(file.replace("\\ ", " ")).expanduser().resolve())])
+        launch(["join", typed_path("Перетащите файл приглашения сюда или укажите его путь: ")])
     elif choice in ("3", "7", "9"):
         count = input("Всего компьютеров, включая ваш [2]: ").strip() or "2"
         ip = input("Ваш IPv4 из приложения Tailscale [найти через CLI]: ").strip()
@@ -149,8 +189,10 @@ def menu():
             launch(["data", "math"])
     elif choice == "8":
         launch(["solo", "--profile", "bench"])
+    elif choice in ("10", "11"):
+        training_menu(choice == "11")
     elif choice != "0":
-        print("Выберите пункт меню от 0 до 9.")
+        print("Выберите пункт меню от 0 до 11.")
 
 
 def main(args):

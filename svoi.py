@@ -223,6 +223,12 @@ def participate(a):
             "yes",
         ):
             raise ValueError("Отменено до подключения")
+        if a.resume and not a.out and not a.yes:
+            location = (
+                input("Ваша прежняя папка запуска с сохранённым снимком: ").strip().strip('"').strip("'")
+            )
+            if location:
+                a.out = Path(location if os.name == "nt" else location.replace("\\ ", " ")).expanduser()
     else:
         rank = 0
     solo = a.cmd == "solo"
@@ -458,7 +464,12 @@ def main():
     elif a.cmd == "checkpoints":
         from release import read
 
-        for path in sorted(a.path.glob("*/resume-*.json")):
+        found = sorted(a.path.glob("*/resume-*.json"), key=lambda p: int(p.stem.split("-")[1]))
+        if not found:
+            raise ValueError(
+                "Промежуточных снимков нет. Укажите папку своего запуска, например runs/long."
+            )
+        for path in found:
             obj = read(path)
             print(path.parent.name, obj["step"], obj["tip"])
     elif a.cmd == "compare":

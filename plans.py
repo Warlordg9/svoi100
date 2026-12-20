@@ -188,7 +188,7 @@ def prepare_role(base, role, download=False, raw=None, include_test=False):
         raw = raw or base / "raw"
         if not download and not all((raw / name).exists() for name in SOURCE["files"]):
             raise ValueError(
-                "Для рассказов нужна подготовка данных. Запустите python svoi.py data story --download"
+                "Сначала подготовьте рассказы через пункт 6 в меню start.py или команду data story --download"
             )
         raw.mkdir(exist_ok=True, parents=True)
         with ThreadPoolExecutor(3) as pool:

@@ -1,0 +1,61 @@
+{
+  "tip": "7af85c857aa03f3945d6dc359b60817bf01c4180cafcf8704f068b68f8a8a816",
+  "wall_s": 2044.495,
+  "devices": [
+    "mps",
+    "cpu"
+  ],
+  "resume": 0,
+  "tokens": 104857600,
+  "sent": 523452248,
+  "workers": [
+    {
+      "delta_bytes": 261587296,
+      "dev": {
+        "story": 2.948072
+      },
+      "dev_s": 8.9928,
+      "exchange_s": 473.8967,
+      "exchanges": 134,
+      "full_wall_s": 2043.7614,
+      "loss": 2.91803,
+      "lr": 0.00015,
+      "received": 261726049,
+      "resume": 0,
+      "role": "story",
+      "run_tokens": 83886080,
+      "sent": 261726199,
+      "socket_s": 469.3462,
+      "step": 20480,
+      "tip": "7af85c857aa03f3945d6dc359b60817bf01c4180cafcf8704f068b68f8a8a816",
+      "total_tps": 41087,
+      "train_s": 1557.9028,
+      "train_tps": 53846,
+      "wall_s": 2041.6818
+    },
+    {
+      "delta_bytes": 261587296,
+      "dev": {
+        "math": 0.776366
+      },
+      "dev_s": 4.7152,
+      "exchange_s": 8.5214,
+      "exchanges": 134,
+      "full_wall_s": 2042.2519,
+      "loss": 0.46351,
+      "lr": 0.00015,
+      "received": 261726199,
+      "resume": 0,
+      "role": "math",
+      "run_tokens": 20971520,
+      "sent": 261726049,
+      "socket_s": 5.1478,
+      "step": 20480,
+      "tip": "7af85c857aa03f3945d6dc359b60817bf01c4180cafcf8704f068b68f8a8a816",
+      "total_tps": 10272,
+      "train_s": 2027.6796,
+      "train_tps": 10343,
+      "wall_s": 2041.6818
+    }
+  ]
+}

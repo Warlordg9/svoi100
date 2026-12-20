@@ -1,0 +1,7 @@
+{
+  "model":{"vocab":8192,"dim":256,"heads":4,"depth":6,"hidden":704,"length":256,"digit_positions":true},
+  "steps":20480,"story_batch":16,"math_batch":4,
+  "interval":64,"codec":"int4","seed":1202,"peak":0.0015,"warmup":384,
+  "eval_every":1024,"checkpoint_every":2048,"val_tokens":65536,
+  "ramp":128,"stages":[[2048,128],[8192,256],[16384,512]],"answer_weight":10.0,"duplex":true
+}

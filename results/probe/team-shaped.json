@@ -1,0 +1,293 @@
+{
+  "app_bytes": 90774497,
+  "assembly_s": 0.050174,
+  "base": "e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2",
+  "contract": {
+    "corpus": {
+      "input": "offline_smoke_only",
+      "parts": {
+        "math.dev": {
+          "documents": 400,
+          "sha256": "babb5373852c5cb133cc446e0c00a101c4c90e3bbcb5d301d6461427a393d194",
+          "tokens": 6896
+        },
+        "math.test": {
+          "documents": 100,
+          "sha256": "fe56b8c278366f617dc4fa93283b355d3bea1b729ba1e6949af918bb7f411f5c",
+          "tokens": 1736
+        },
+        "math.train": {
+          "documents": 12800,
+          "sha256": "0bb45a1fbe3574a36f0394ab2aa06eb26983cd7452005fd7032d0980bab45de1",
+          "tokens": 219904
+        },
+        "story.dev": {
+          "documents": 288,
+          "sha256": "23be5614abc1af920efdc08ed5d5948569b572de3a19605f30ab80685c32f976",
+          "tokens": 3456
+        },
+        "story.test": {
+          "documents": 72,
+          "sha256": "a06b22155b5f94021ff7bb9a9d2b4e3a950b69d901d2e1bfff398bb09ade18dd",
+          "tokens": 900
+        },
+        "story.train": {
+          "documents": 9216,
+          "sha256": "c6a1770f020194d5d7b2b1551951c70853a9bd189a5e2ec7b44f30508ac2e2cd",
+          "tokens": 110592
+        }
+      },
+      "tokenizer_sha256": "36a3895f0e0290cbd9ce1199e66e2fd594a31364390ed978142bf5f763808a5d",
+      "vocab": 7744
+    },
+    "profile": "probe",
+    "protocol": "svoi100-v1",
+    "recipe": {
+      "answer_weight": 10.0,
+      "checkpoint_every": 0,
+      "codec": "int4",
+      "eval_every": 8,
+      "interval": 8,
+      "math_batch": 8,
+      "model": {
+        "depth": 10,
+        "digit_positions": true,
+        "dim": 640,
+        "heads": 10,
+        "hidden": 2048,
+        "length": 256,
+        "vocab": 7744
+      },
+      "momentum": 0.0,
+      "outer_lr": 1.0,
+      "peak": 0.00055,
+      "ramp": 0,
+      "seed": 2701,
+      "stages": [],
+      "steps": 32,
+      "story_batch": 8,
+      "val_tokens": 2048,
+      "warmup": 8
+    },
+    "replicas": {
+      "math": 1,
+      "story": 1,
+      "version": "svoi100-roles-v1"
+    }
+  },
+  "dev_after": {
+    "math": 1.598149,
+    "story": 2.748899
+  },
+  "dev_before": {
+    "math": 9.084347,
+    "story": 8.994156
+  },
+  "export_wire_bytes": 0,
+  "initial": {
+    "expert": "f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba",
+    "shared": "2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"
+  },
+  "mode": "team",
+  "profile": "probe",
+  "schema": "svoi100-result-1",
+  "seconds": 30.573678,
+  "start_step": 0,
+  "steady": {
+    "seconds": 22.832798,
+    "start": 8,
+    "tokens": 98304,
+    "tokens_s": 4305.39
+  },
+  "steps": 32,
+  "tip": "481f08625fc550ea65985772474dfe6a07d36e0200d13f812a46d5d826c5ee04",
+  "tokens": 131072,
+  "tokens_s": 4287.09,
+  "transport": "loopback-shaped",
+  "workers": [
+    {
+      "base": "e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2",
+      "curve": [
+        {
+          "dev": {
+            "story": 4.740241
+          },
+          "seconds": 7.74088,
+          "step": 8
+        },
+        {
+          "dev": {
+            "story": 2.977611
+          },
+          "seconds": 15.342142,
+          "step": 16
+        },
+        {
+          "dev": {
+            "story": 2.78893
+          },
+          "seconds": 22.950211,
+          "step": 24
+        },
+        {
+          "dev": {
+            "story": 2.748899
+          },
+          "seconds": 30.573678,
+          "step": 32
+        }
+      ],
+      "dev": {
+        "story": 2.748899
+      },
+      "dev_s": 0.589738,
+      "exchange_s": 19.99635,
+      "full_wall_s": 32.627832,
+      "initial": {
+        "expert": "f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba",
+        "shared": "2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"
+      },
+      "loss": 0.385705,
+      "machine": {
+        "device": "mps",
+        "machine": "arm64",
+        "precision": "bf16+fp32",
+        "python": "3.12.16",
+        "system": "Darwin",
+        "threads": 4,
+        "torch": "2.8.0"
+      },
+      "parameters": 60678400,
+      "profile": "probe",
+      "rank": 0,
+      "received": 45387245,
+      "resume": 0,
+      "role": "story",
+      "rounds": 4,
+      "run_tokens": 65536,
+      "save_s": 0.002326,
+      "sent": 45387252,
+      "setup_s": 2.002654,
+      "simulation": {
+        "mbps": 20.0,
+        "rtt_ms": 80.0
+      },
+      "start_dev": {
+        "story": 8.994156
+      },
+      "step": 32,
+      "tip": "481f08625fc550ea65985772474dfe6a07d36e0200d13f812a46d5d826c5ee04",
+      "train_s": 9.984677,
+      "wall_s": 30.573678,
+      "warm": {
+        "dev": {
+          "story": 4.740241
+        },
+        "dev_s": 0.14927,
+        "exchange_s": 5.055868,
+        "loss": 5.626915,
+        "received": 11346808,
+        "rounds": 1,
+        "run_tokens": 16384,
+        "save_s": 0.00084,
+        "sent": 11346810,
+        "step": 8,
+        "tip": "dc77addfc8e021ae5eaa5e7adf50f065f12e1952fef6600e93ec0365b8ff31b1",
+        "train_s": 2.534886,
+        "wall_s": 7.74088
+      }
+    },
+    {
+      "base": "e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2",
+      "curve": [
+        {
+          "dev": {
+            "math": 4.213148
+          },
+          "seconds": 7.740863,
+          "step": 8
+        },
+        {
+          "dev": {
+            "math": 2.176833
+          },
+          "seconds": 15.342124,
+          "step": 16
+        },
+        {
+          "dev": {
+            "math": 1.621628
+          },
+          "seconds": 22.95018,
+          "step": 24
+        },
+        {
+          "dev": {
+            "math": 1.598149
+          },
+          "seconds": 30.5736,
+          "step": 32
+        }
+      ],
+      "dev": {
+        "math": 1.598149
+      },
+      "dev_s": 0.613053,
+      "exchange_s": 19.827303,
+      "full_wall_s": 32.627954,
+      "initial": {
+        "expert": "f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba",
+        "shared": "2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"
+      },
+      "loss": 1.902,
+      "machine": {
+        "device": "mps",
+        "machine": "arm64",
+        "precision": "bf16+fp32",
+        "python": "3.12.16",
+        "system": "Darwin",
+        "threads": 4,
+        "torch": "2.8.0"
+      },
+      "parameters": 60678400,
+      "profile": "probe",
+      "rank": 1,
+      "received": 45387252,
+      "resume": 0,
+      "role": "math",
+      "rounds": 4,
+      "run_tokens": 65536,
+      "save_s": 0.002323,
+      "sent": 45387245,
+      "setup_s": 2.002823,
+      "simulation": {
+        "mbps": 20.0,
+        "rtt_ms": 80.0
+      },
+      "start_dev": {
+        "math": 9.084347
+      },
+      "step": 32,
+      "tip": "481f08625fc550ea65985772474dfe6a07d36e0200d13f812a46d5d826c5ee04",
+      "train_s": 10.128374,
+      "wall_s": 30.5736,
+      "warm": {
+        "dev": {
+          "math": 4.213148
+        },
+        "dev_s": 0.149953,
+        "exchange_s": 4.990055,
+        "loss": 5.911711,
+        "received": 11346810,
+        "rounds": 1,
+        "run_tokens": 16384,
+        "save_s": 0.000671,
+        "sent": 11346808,
+        "step": 8,
+        "tip": "dc77addfc8e021ae5eaa5e7adf50f065f12e1952fef6600e93ec0365b8ff31b1",
+        "train_s": 2.600165,
+        "wall_s": 7.740863
+      }
+    }
+  ]
+}

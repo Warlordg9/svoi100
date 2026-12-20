@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="color-scheme" content="light">
+<title>Свой 100 · Лаборатория скорости</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e32;--muted:#516567;--paper:#f3f4ef;--green:#00695b;--green2:#9becba;--amber:#e6804e;--red:#a44121;--blue:#466ca6;--line:#dce4df;--card:#fff;--faint:#eaf1ed}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1180px;width:calc(100% - 88px);margin:auto}
+header,.name,.barlabel,.row,nav,.legend,.load,.brand,.split{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:88px;border-bottom:1px solid #d5ded8}
+.brand{font-weight:780;letter-spacing:-.8px;font-size:23px}
+.brand b{color:var(--green)}
+.brand svg{height:34px;width:38px}
+.eyebrow,.micro{font:650 11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:1.55px}
+.micro{color:var(--muted)}
+.offline,.hint{color:var(--muted);font-size:13px}
+.offline:before{content:"";display:inline-block;width:7px;height:7px;background:#179260;border-radius:20px;margin-right:8px;vertical-align:1px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:26px;margin:34px 0 23px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.1vw,56px);font-weight:670;letter-spacing:-.045em;line-height:1.07}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.6px}
+h3{font-size:17px}
+.intro p{margin-top:11px;color:var(--muted)}
+select,button,input{font:inherit;color:inherit}
+button,select,.file{cursor:pointer;min-height:43px;line-height:1.15;background:white;border-radius:10px;border:1px solid #cedbd3;padding:11px 15px;font-size:14px;font-weight:600;transition:background .18s}
+button:hover,select:hover,.file:hover{background:#e2eee7}
+button:focus-visible,select:focus-visible,input:focus-visible,.file:focus-within{outline:3px solid #13976c;outline-offset:3px}
+.file{position:relative;display:flex;align-items:center;gap:7px;overflow:hidden}
+.file input{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%}
+nav{flex-wrap:wrap;margin-bottom:16px;justify-content:start}
+nav select{min-width:305px}
+#sample{margin-left:auto}
+#alert{color:var(--red);font-weight:600;margin-bottom:12px;max-width:800px}
+[hidden]{display:none!important}
+.hero{background:#122f32;color:#fff;display:grid;grid-template-columns:0.92fr 1.34fr;gap:32px;padding:35px 39px;border-radius:22px}
+.hero .eyebrow{color:#aecec7}
+.big{font-size:clamp(64px,7vw,100px);line-height:1.08;letter-spacing:-.065em;font-weight:650;margin:10px 0 5px}
+#change{font-size:17px;font-weight:570}
+#explain{margin-top:8px;font-size:14px;max-width:415px;line-height:1.42;color:#b9d1ce}
+.bars{align-self:center;display:flex;flex-direction:column;gap:19px}
+.barlabel{line-height:1.3;flex-wrap:wrap;font-size:15px;margin-bottom:9px}
+.barlabel strong{font-size:19px;letter-spacing:-.4px}
+.track{height:15px;border-radius:4px;background:#ffffff1a;overflow:hidden}
+.fill{height:100%;background:#c5d6ff;border-radius:4px;transition:width .3s ease}
+#teamFill{background:var(--green2)}
+#metanote{color:#b4ccc5;line-height:1.35;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:16px 0}
+.card{background:var(--card);border-radius:18px;border:1px solid var(--line);padding:24px;min-width:0}
+.stat{padding:18px 22px}
+.stat b{display:block;font-size:clamp(21px,2.4vw,31px);letter-spacing:-.045em;font-weight:630;line-height:1.3;margin:4px 0}
+.stat .micro{letter-spacing:1px;font-size:10px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+.row{flex-wrap:wrap}
+.chips{display:flex;border-radius:10px;background:var(--faint);padding:3px}
+.chips button{border:0;min-height:32px;padding:7px 11px;border-radius:7px;font-size:13px;background:transparent;color:var(--muted)}
+.chips .on{background:var(--card);color:var(--ink);box-shadow:0 1px 5px #223a3721}
+.sub{font-size:14px;line-height:1.45;color:var(--muted);margin:9px 0 13px}
+.legend{gap:17px;flex-wrap:wrap;justify-content:flex-start;font-size:13px;font-weight:540}
+.dot{width:10px;height:10px;display:inline-block;border-radius:9px;margin-right:6px}
+.solo{background:var(--blue)}.group{background:var(--green)}.waiting{background:var(--amber)}.dev{background:#cdd5d4}
+#chart{display:block;width:100%;margin:12px 0 8px;aspect-ratio:510/222}
+#chart text{fill:var(--muted);font-size:12px}
+#quality,#critical{font-size:14px;border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+#workers{margin:24px 0}
+.worker+.worker{margin-top:21px}
+.name{font-weight:630;font-size:14px;flex-wrap:wrap;margin-bottom:7px}
+.segments{display:flex;border-radius:5px;height:16px;overflow:hidden;background:var(--paper)}
+.parts{font-size:13px;color:var(--muted);margin-top:6px}
+.sim{margin:16px 0 0;padding:27px}
+.sim h2{margin-top:4px;font-size:25px}
+.sim .micro{color:var(--green)}
+.simbody{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;margin-top:20px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px 26px}
+.field{display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--muted)}
+.field b{color:var(--ink)}
+.field output{white-space:nowrap;font-weight:680;color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green);margin:2px 0}
+input[type=number]{background:#fafbf9;padding:9px 10px;width:100%;border:1px solid #ccd8d3;border-radius:8px;color:var(--ink);font-weight:620;font-size:16px}
+.forecast{background:#e8f4ec;padding:21px 23px;border:1px solid #d6e7dc;border-radius:13px}
+#forecast{font-size:43px;font-weight:640;letter-spacing:-2px;line-height:1.35;color:var(--green)}
+#forecastNote{font-size:14px;line-height:1.5}
+details{margin-top:18px;font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+details p{max-width:920px;margin-top:10px}
+code{font-size:.92em;word-break:break-word}
+footer{padding:22px 0 34px;font-size:13px;color:var(--muted)}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:980px){
+header,main,footer{width:calc(100% - 48px)}
+.intro{align-items:flex-start;flex-direction:column;gap:12px}.grid,.simbody{grid-template-columns:1fr}
+.hero{padding:26px;gap:22px}.stat{padding:16px}
+#chart{max-height:300px}#sample{margin-left:0}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:690px){
+header,main,footer{width:calc(100% - 28px)}header{height:64px}.brand{font-size:20px}.brand svg{width:31px}
+.hero{grid-template-columns:1fr;padding:22px;gap:24px}.card{padding:18px}.intro{margin:24px 0 18px}
+#chart text{font-size:15px}.stat{padding:14px;line-height:1.25}.cards,.grid{gap:10px}.cards{margin:10px 0}
+.stat b{font-size:23px;letter-spacing:-.045em;margin:8px 0}.hint{font-size:12px}.stat .micro{font-size:10px}
+.offline{font-size:11px}.row{align-items:flex-start}.inputs{gap:16px}.field .split{display:block}
+nav select{min-width:0;width:100%}.file{flex:1;justify-content:center}.sim{margin-top:10px}
+.simbody{gap:17px}.sim .row{align-items:start}.barlabel strong{font-size:17px}.big{font-size:72px}
+}
+@media(max-width:405px){.stat b{font-size:20px}.stat{padding:12px}.field{font-size:13px}.split{flex-wrap:wrap}.offwrap{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:white}nav,.sim,.offline,.file,#alert{display:none}header,main,footer{width:100%}.hero,.track,.segments,.fill{print-color-adjust:exact;-webkit-print-color-adjust:exact}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 34" fill="none" aria-hidden="true">
+<path d="M8 8L20 26L32 8M8 8H32" stroke="#00695b" stroke-width="3"/>
+<circle cx="8" cy="8" r="6" fill="#00695b"/><circle cx="32" cy="8" r="6" fill="#00695b"/><circle cx="20" cy="26" r="6" fill="#e6804e"/>
+</svg><span>Свой <b>100</b></span></div>
+<span class="offline">Файлы <span class="offwrap">обрабатываются </span>локально</span>
+</header>
+<main>
+<div class="intro">
+<div><h1>Ускорилось ли обучение?</h1>
+<p>Сравнение на одинаковом объёме данных со стартом из одних и тех же весов.</p></div>
+</div>
+<nav aria-label="Выбор эксперимента">
+<select id="choose" aria-label="Пример сравнения">
+<option value="mixed">Основной опыт · GPU и CPU</option>
+<option value="shared">Основной опыт · общий GPU</option>
+<option value="near">Проба · общий GPU</option>
+<option value="limited">Проба · 20 Мбит/с и 80 мс</option>
+</select>
+<label class="file"><svg viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 12V2M5 6l4-4 4 4M2 12v4h14v-4"/></svg>Свои отчёты<input type="file" id="files" accept=".json,application/json" multiple aria-label="Выбрать один отчёт группы и один или несколько одиночных"></label>
+<span id="sample" class="hint">Один Mac · локальные процессы</span>
+</nav>
+<div id="alert" role="alert" hidden></div>
+<noscript>Для графика и импорта локальных отчётов включите JavaScript.</noscript>
+<section class="hero" aria-live="polite">
+<div><div class="eyebrow" id="topLabel">Скорость группы к контролю</div>
+<div class="big" id="ratio">…</div><div id="change"></div><p id="explain"></p></div>
+<div class="bars">
+<div><div class="barlabel"><span id="soloLabel">Один процесс</span><strong id="soloTime"></strong></div><div class="track"><div class="fill" id="soloFill"></div></div></div>
+<div><div class="barlabel"><span id="teamLabel">Вместе</span><strong id="teamTime"></strong></div><div class="track"><div class="fill" id="teamFill"></div></div></div>
+<div id="metanote"></div>
+</div>
+</section>
+<section class="cards" aria-label="Сводка">
+<div class="card stat"><span class="micro">Один процесс</span><b id="rateSolo"></b><span class="hint">токенов в секунду</span></div>
+<div class="card stat"><span class="micro">Вместе</span><b id="rateTeam"></b><span class="hint">токенов в секунду</span></div>
+<div class="card stat"><span class="micro">Обмен за цикл</span><b id="wire"></b><span class="hint" id="wireDetail"></span></div>
+<div class="card stat"><span class="micro">С передачей весов</span><b id="exportRatio"></b><span class="hint" id="exportDetail"></span></div>
+</section>
+<section class="grid">
+<div class="card">
+<div class="row"><h2>Потери на проверке</h2>
+<div class="chips" role="group" aria-label="Задача">
+<button id="story" class="on" aria-pressed="true">Рассказы</button><button id="math" aria-pressed="false">Задачи</button>
+</div></div>
+<p class="sub" id="devCaption">Средняя потеря на токен, ниже лучше.</p>
+<div class="legend"><span><i class="dot solo"></i>Один</span><span><i class="dot group"></i>Вместе</span></div>
+<svg id="chart" viewBox="0 0 510 222" role="img" aria-label="Изменение потерь по шагам"></svg>
+<div id="quality"></div>
+</div>
+<div class="card">
+<h2>На что ушло время</h2>
+<p class="sub">Длительности участников идут параллельно. Ожидание партнёра учтено в обмене.</p>
+<div class="legend"><span><i class="dot group"></i>Вычисления</span><span><i class="dot waiting"></i>Обмен</span><span><i class="dot dev"></i>Остальное</span></div>
+<div id="workers"></div><div id="critical"></div>
+</div>
+</section>
+<section class="card sim">
+<div class="row"><div><div class="micro">Расчёт для двух машин</div><h2>Как повлияет интернет</h2></div>
+<button id="restore">Взять скорости из опыта</button></div>
+<p class="sub">Сценарий bench на 2 097 152 токена. Оценка по заданным скоростям, без реального подключения.</p>
+<div class="simbody">
+<div class="inputs">
+<label class="field"><span class="split"><b>Канал, Мбит/с</b> <output id="mbpsVal"></output></span><input id="mbps" type="range" min="1" max="500" step="1" value="50"></label>
+<label class="field"><span class="split"><b>RTT, мс</b> <output id="delayVal"></output></span><input id="delay" type="range" min="0" max="300" step="5" value="50"></label>
+<label class="field"><b>Рассказы, ток./с</b><input type="number" id="hostRate" value="12000" min="1" max="9999999"></label>
+<label class="field"><b>Задачи, ток./с</b><input type="number" id="guestRate" value="12000" min="1" max="9999999"></label>
+<label class="field"><b>Контроль, ток./с</b><input type="number" id="baseRate" value="12000" min="1" max="9999999"></label>
+<label class="field"><b>Финальная передача</b><span><input type="checkbox" id="include"> Учесть 157,3 МБ</span></label>
+</div>
+<div class="forecast" aria-live="polite">
+<div class="micro">Оценка отношения скоростей</div>
+<div id="forecast"></div><p id="forecastNote"></p>
+</div>
+</div>
+<details><summary>Предположения и ограничения расчёта</summary>
+<p>Считаем, что каждый компьютер выполняет половину работы. Берём большее из двух времён вычислений и добавляем 8 раундов обмена по 11 345 800 байт в каждую сторону. Канал симметричный, передача двусторонняя и одновременная. На раунд условно заложены три сообщения по половине RTT. Экспорт эксперта идёт в одном направлении.</p>
+<p>Проверки, сжатие, хеширование, сборка, потери пакетов, расходы TCP и туннеля не учтены. Значения из опыта — среднее число токенов за секунду вычислений без ожидания. При нескольких копиях одной роли калькулятор суммирует их токены и берёт самую долгую длительность. Это условная пара с такой же производительностью. Размеры пакетов, оборудование и фактические скорости могут измениться.</p>
+</details>
+</section>
+<details>
+<summary>Как сравнить свои запуски</summary>
+<p>Нажмите «Свои отчёты» и одновременно выберите файл <code>report.json</code> организатора и один или несколько одиночных отчётов. Можно переименовать их и положить в одну папку. Берётся самый быстрый контроль. Нужны непрерывные запуски одного профиля и одной начальной модели. Данные не отправляются на сервер.</p>
+<p>Встроенные примеры выполнены на одном Mac с Apple M5 Pro. Для строгой проверки структуры, параметров и таймеров используйте <code>python3 start.py compare</code>. Браузер сверяет основные поля для визуализации. Сравнение скоростей не гарантирует одинакового качества. Внешний маршрут и число физических компьютеров подтверждаются участниками.</p>
+</details>
+</main>
+<footer><a href="https://github.com/Warlordg9/svoi100">Свой 100 на GitHub</a> · <a href="https://github.com/Warlordg9/svoi100/blob/main/docs/MEASURE.md">Методика измерений</a> · Результаты эксперимента с двумя экспертами</footer>
+<script type="application/json" id="examples">{"solo":{"app_bytes":0,"assembly_s":0,"base":"19fe8531e624b643fa982ab281dfda4aa2c4ff883e706c0b88d0ef7eeaf39bcc","contract":{"corpus":{"input":{"files":{"stories-00000.parquet":"d4889c4b68abb4c648bf1b722a88ed79d460cb80b9c4891e4ccaab1a649b7a52","stories-00001.parquet":"10eb317a932eaa84dd53fcbe6fffe171c885d912f07319a9bcda6764c732d3be","stories-00002.parquet":"887dac68c5401a8a7b9dff0cd4cee4319271e2959bde65f2eaa3747656cd1333","stories-00003.parquet":"ca9fbcfce3a6c552039e392ab02723c30f23b9b36c8b60782ce7e7cc2efd071c","stories-00004.parquet":"88badc469905d6549a36e2c25d47de07eddaf527768d9e9eba6425b51e40deb6","stories-00005.parquet":"6bd6f113cafce5ab496fbcbdd10930785bc2c9d179984ecec3ea772384d19b62","stories-00006.parquet":"3d0b5ed5298316cf3d7834212b1d443818e3ba751a17310293642fe2f64cc3ea","stories-00007.parquet":"d9e8f2e2c5760819522e5e64d5ef46f722a0780db24ce4844865c0288b10ba17"},"license":"MIT","repo":"limloop/ru_en_story_pairs","revision":"95a277810fb0034e1d25a2c1257be21659626316"},"parts":{"math.dev":{"documents":500,"sha256":"58d05c12a64339715cb11e52517d844ed93b2046c941e6c720a039c190c2afaf","tokens":10572,"utf8_bytes":40267},"math.test":{"documents":500,"sha256":"2aff697afb2d1cac7c6c9cc7bec7b8a1162f3d8ccb1a87c512a83937dcfec39c","tokens":10558,"utf8_bytes":40009},"math.train":{"documents":327049,"sha256":"2ec6bad62b57d35b404399ae215a8afa0a13540c615ff583c0e371e301427780","tokens":7373283,"utf8_bytes":31227550},"story.dev":{"documents":1024,"sha256":"f7600d3c235c619f0ae34d3b92224ef91a9d362f4051ce6bfb5149b0cf961f11","tokens":855419,"utf8_bytes":5449915},"story.test":{"documents":1024,"sha256":"5b1c2a751558cdef1b189c646b5e2fce2315144cc847dee7370929a011f70385","tokens":831924,"utf8_bytes":5317927},"story.train":{"documents":102934,"sha256":"143bdf60493389369483a8d38157e2b2d05c4645fc6639217c86a9d11c3ebb4e","tokens":83436117,"utf8_bytes":532260703}},"selection":{"duplicate":9,"filter":1759,"kept":104982,"length_or_genre":11749,"total":118499},"tokenizer_sha256":"36a3895f0e0290cbd9ce1199e66e2fd594a31364390ed978142bf5f763808a5d","vocab":7744},"profile":"bench","protocol":"svoi100-v1","recipe":{"answer_weight":10.0,"checkpoint_every":0,"codec":"int4","eval_every":64,"interval":64,"math_batch":8,"model":{"depth":10,"digit_positions":true,"dim":640,"heads":10,"hidden":2048,"length":256,"vocab":7744},"momentum":0.0,"outer_lr":1.0,"peak":0.0006,"ramp":0,"seed":2701,"stages":[],"steps":512,"story_batch":8,"val_tokens":8192,"warmup":64}},"dev_after":{"math":0.994689,"story":5.278886},"dev_before":{"math":9.086015,"story":9.05617},"export_wire_bytes":0,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"mode":"solo","profile":"bench","schema":"svoi100-result-1","seconds":173.582967,"start_step":0,"steady":{"seconds":151.715213,"start":64,"tokens":1835008,"tokens_s":12095.08},"steps":512,"tip":"a7710063dc9dfd27cfbba09d3b355faf25dd05dc151ecedb528f47f64e2d4710","tokens":2097152,"tokens_s":12081.55,"transport":"local","workers":[{"base":"19fe8531e624b643fa982ab281dfda4aa2c4ff883e706c0b88d0ef7eeaf39bcc","dev":{"math":0.994689,"story":5.278886},"dev_s":4.78256,"exchange_s":0.0,"full_wall_s":175.49217,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":3.422634,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":100000000,"profile":"bench","rank":0,"received":0,"resume":0,"role":"joint","rounds":0,"run_tokens":2097152,"save_s":0.002944,"sent":0,"setup_s":1.823638,"start_dev":{"math":9.086015,"story":9.05617},"step":512,"tip":"a7710063dc9dfd27cfbba09d3b355faf25dd05dc151ecedb528f47f64e2d4710","train_s":167.406545,"wall_s":173.582967,"warm":{"dev":{"math":1.339,"story":6.703076},"dev_s":0.584116,"exchange_s":0.0,"loss":5.348796,"received":0,"rounds":0,"run_tokens":262144,"save_s":0.000349,"sent":0,"step":64,"tip":"bb23f813c8ae97ceb5cec3fef433757d36d77e2e27d1bcbd8f4bd2bdb70ed3fc","train_s":21.117093,"wall_s":21.867754},"curve":[{"step":64,"seconds":21.867754,"dev":{"math":1.339,"story":6.703076}},{"step":128,"seconds":43.417548,"dev":{"math":1.113552,"story":6.232623}},{"step":192,"seconds":64.894152,"dev":{"math":1.089514,"story":5.985138}},{"step":256,"seconds":86.112459,"dev":{"math":1.06236,"story":5.802366}},{"step":320,"seconds":107.785357,"dev":{"math":1.062573,"story":5.601795}},{"step":384,"seconds":129.376529,"dev":{"math":1.027127,"story":5.452767}},{"step":448,"seconds":151.157494,"dev":{"math":1.010856,"story":5.339001}},{"step":512,"seconds":173.582967,"dev":{"math":0.994689,"story":5.278886}}]}]},"cpu":{"app_bytes":181549063,"assembly_s":1.132124,"base":"19fe8531e624b643fa982ab281dfda4aa2c4ff883e706c0b88d0ef7eeaf39bcc","contract":{"corpus":{"input":{"files":{"stories-00000.parquet":"d4889c4b68abb4c648bf1b722a88ed79d460cb80b9c4891e4ccaab1a649b7a52","stories-00001.parquet":"10eb317a932eaa84dd53fcbe6fffe171c885d912f07319a9bcda6764c732d3be","stories-00002.parquet":"887dac68c5401a8a7b9dff0cd4cee4319271e2959bde65f2eaa3747656cd1333","stories-00003.parquet":"ca9fbcfce3a6c552039e392ab02723c30f23b9b36c8b60782ce7e7cc2efd071c","stories-00004.parquet":"88badc469905d6549a36e2c25d47de07eddaf527768d9e9eba6425b51e40deb6","stories-00005.parquet":"6bd6f113cafce5ab496fbcbdd10930785bc2c9d179984ecec3ea772384d19b62","stories-00006.parquet":"3d0b5ed5298316cf3d7834212b1d443818e3ba751a17310293642fe2f64cc3ea","stories-00007.parquet":"d9e8f2e2c5760819522e5e64d5ef46f722a0780db24ce4844865c0288b10ba17"},"license":"MIT","repo":"limloop/ru_en_story_pairs","revision":"95a277810fb0034e1d25a2c1257be21659626316"},"parts":{"math.dev":{"documents":500,"sha256":"58d05c12a64339715cb11e52517d844ed93b2046c941e6c720a039c190c2afaf","tokens":10572,"utf8_bytes":40267},"math.test":{"documents":500,"sha256":"2aff697afb2d1cac7c6c9cc7bec7b8a1162f3d8ccb1a87c512a83937dcfec39c","tokens":10558,"utf8_bytes":40009},"math.train":{"documents":327049,"sha256":"2ec6bad62b57d35b404399ae215a8afa0a13540c615ff583c0e371e301427780","tokens":7373283,"utf8_bytes":31227550},"story.dev":{"documents":1024,"sha256":"f7600d3c235c619f0ae34d3b92224ef91a9d362f4051ce6bfb5149b0cf961f11","tokens":855419,"utf8_bytes":5449915},"story.test":{"documents":1024,"sha256":"5b1c2a751558cdef1b189c646b5e2fce2315144cc847dee7370929a011f70385","tokens":831924,"utf8_bytes":5317927},"story.train":{"documents":102934,"sha256":"143bdf60493389369483a8d38157e2b2d05c4645fc6639217c86a9d11c3ebb4e","tokens":83436117,"utf8_bytes":532260703}},"selection":{"duplicate":9,"filter":1759,"kept":104982,"length_or_genre":11749,"total":118499},"tokenizer_sha256":"36a3895f0e0290cbd9ce1199e66e2fd594a31364390ed978142bf5f763808a5d","vocab":7744},"profile":"bench","protocol":"svoi100-v1","recipe":{"answer_weight":10.0,"checkpoint_every":0,"codec":"int4","eval_every":64,"interval":64,"math_batch":8,"model":{"depth":10,"digit_positions":true,"dim":640,"heads":10,"hidden":2048,"length":256,"vocab":7744},"momentum":0.0,"outer_lr":1.0,"peak":0.0006,"ramp":0,"seed":2701,"stages":[],"steps":512,"story_batch":8,"val_tokens":8192,"warmup":64},"replicas":{"math":1,"story":1,"version":"svoi100-roles-v1"}},"dev_after":{"math":0.982156,"story":5.518453},"dev_before":{"math":9.086015,"story":9.05617},"export_wire_bytes":157295305,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"mode":"team","profile":"bench","schema":"svoi100-result-1","seconds":449.562807,"start_step":0,"steady":{"seconds":393.780482,"start":64,"tokens":1835008,"tokens_s":4659.98},"steps":512,"tip":"92f3f50ea5ec8b94a45d45736624bc91ad55184d364b0ace9f92272d098bd781","tokens":2097152,"tokens_s":4664.87,"transport":"loopback","workers":[{"base":"19fe8531e624b643fa982ab281dfda4aa2c4ff883e706c0b88d0ef7eeaf39bcc","curve":[{"step":64,"seconds":55.782284,"dev":{"story":7.008236}},{"step":128,"seconds":113.162671,"dev":{"story":6.47406}},{"step":192,"seconds":170.524063,"dev":{"story":6.208294}},{"step":256,"seconds":227.75195,"dev":{"story":6.00435}},{"step":320,"seconds":283.71375,"dev":{"story":5.820158}},{"step":384,"seconds":339.025341,"dev":{"story":5.679191}},{"step":448,"seconds":394.196693,"dev":{"story":5.580481}},{"step":512,"seconds":449.562766,"dev":{"story":5.518453}}],"dev":{"story":5.518453},"dev_s":2.58554,"exchange_s":362.407021,"full_wall_s":452.140988,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":5.704377,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":60678400,"profile":"bench","rank":0,"received":90774524,"resume":0,"role":"story","rounds":8,"run_tokens":1048576,"save_s":0.003664,"sent":90774539,"setup_s":2.505722,"start_dev":{"story":9.05617},"step":512,"tip":"92f3f50ea5ec8b94a45d45736624bc91ad55184d364b0ace9f92272d098bd781","train_s":84.565752,"wall_s":449.562766,"warm":{"dev":{"story":7.008236},"dev_s":0.294459,"exchange_s":44.232949,"loss":7.40619,"received":11346811,"rounds":1,"run_tokens":131072,"save_s":0.000463,"sent":11346813,"step":64,"tip":"7719cba63ebc2937a9ce76b3ce08e22650f5efa4812aeb719c3211220befb746","train_s":11.254395,"wall_s":55.782284}},{"base":"19fe8531e624b643fa982ab281dfda4aa2c4ff883e706c0b88d0ef7eeaf39bcc","curve":[{"step":64,"seconds":55.782328,"dev":{"math":1.617355}},{"step":128,"seconds":113.162719,"dev":{"math":1.24642}},{"step":192,"seconds":170.52407,"dev":{"math":1.150586}},{"step":256,"seconds":227.751992,"dev":{"math":1.066814}},{"step":320,"seconds":283.713664,"dev":{"math":1.051744}},{"step":384,"seconds":339.025317,"dev":{"math":1.023977}},{"step":448,"seconds":394.196698,"dev":{"math":0.998045}},{"step":512,"seconds":449.562807,"dev":{"math":0.982156}}],"dev":{"math":0.982156},"dev_s":7.346979,"exchange_s":1.817035,"full_wall_s":452.101908,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":1.334719,"machine":{"device":"cpu","machine":"arm64","precision":"fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":60678400,"profile":"bench","rank":1,"received":90774539,"resume":0,"role":"math","rounds":8,"run_tokens":1048576,"save_s":0.003487,"sent":90774524,"setup_s":2.505691,"start_dev":{"math":9.086015},"step":512,"tip":"92f3f50ea5ec8b94a45d45736624bc91ad55184d364b0ace9f92272d098bd781","train_s":440.394512,"wall_s":449.562807,"warm":{"dev":{"math":1.617355},"dev_s":0.871106,"exchange_s":0.221244,"loss":3.168299,"received":11346813,"rounds":1,"run_tokens":131072,"save_s":0.000473,"sent":11346811,"step":64,"tip":"7719cba63ebc2937a9ce76b3ce08e22650f5efa4812aeb719c3211220befb746","train_s":54.689493,"wall_s":55.782328}}]},"metal":{"app_bytes":181549065,"assembly_s":0.835281,"base":"19fe8531e624b643fa982ab281dfda4aa2c4ff883e706c0b88d0ef7eeaf39bcc","contract":{"corpus":{"input":{"files":{"stories-00000.parquet":"d4889c4b68abb4c648bf1b722a88ed79d460cb80b9c4891e4ccaab1a649b7a52","stories-00001.parquet":"10eb317a932eaa84dd53fcbe6fffe171c885d912f07319a9bcda6764c732d3be","stories-00002.parquet":"887dac68c5401a8a7b9dff0cd4cee4319271e2959bde65f2eaa3747656cd1333","stories-00003.parquet":"ca9fbcfce3a6c552039e392ab02723c30f23b9b36c8b60782ce7e7cc2efd071c","stories-00004.parquet":"88badc469905d6549a36e2c25d47de07eddaf527768d9e9eba6425b51e40deb6","stories-00005.parquet":"6bd6f113cafce5ab496fbcbdd10930785bc2c9d179984ecec3ea772384d19b62","stories-00006.parquet":"3d0b5ed5298316cf3d7834212b1d443818e3ba751a17310293642fe2f64cc3ea","stories-00007.parquet":"d9e8f2e2c5760819522e5e64d5ef46f722a0780db24ce4844865c0288b10ba17"},"license":"MIT","repo":"limloop/ru_en_story_pairs","revision":"95a277810fb0034e1d25a2c1257be21659626316"},"parts":{"math.dev":{"documents":500,"sha256":"58d05c12a64339715cb11e52517d844ed93b2046c941e6c720a039c190c2afaf","tokens":10572,"utf8_bytes":40267},"math.test":{"documents":500,"sha256":"2aff697afb2d1cac7c6c9cc7bec7b8a1162f3d8ccb1a87c512a83937dcfec39c","tokens":10558,"utf8_bytes":40009},"math.train":{"documents":327049,"sha256":"2ec6bad62b57d35b404399ae215a8afa0a13540c615ff583c0e371e301427780","tokens":7373283,"utf8_bytes":31227550},"story.dev":{"documents":1024,"sha256":"f7600d3c235c619f0ae34d3b92224ef91a9d362f4051ce6bfb5149b0cf961f11","tokens":855419,"utf8_bytes":5449915},"story.test":{"documents":1024,"sha256":"5b1c2a751558cdef1b189c646b5e2fce2315144cc847dee7370929a011f70385","tokens":831924,"utf8_bytes":5317927},"story.train":{"documents":102934,"sha256":"143bdf60493389369483a8d38157e2b2d05c4645fc6639217c86a9d11c3ebb4e","tokens":83436117,"utf8_bytes":532260703}},"selection":{"duplicate":9,"filter":1759,"kept":104982,"length_or_genre":11749,"total":118499},"tokenizer_sha256":"36a3895f0e0290cbd9ce1199e66e2fd594a31364390ed978142bf5f763808a5d","vocab":7744},"profile":"bench","protocol":"svoi100-v1","recipe":{"answer_weight":10.0,"checkpoint_every":0,"codec":"int4","eval_every":64,"interval":64,"math_batch":8,"model":{"depth":10,"digit_positions":true,"dim":640,"heads":10,"hidden":2048,"length":256,"vocab":7744},"momentum":0.0,"outer_lr":1.0,"peak":0.0006,"ramp":0,"seed":2701,"stages":[],"steps":512,"story_batch":8,"val_tokens":8192,"warmup":64},"replicas":{"math":1,"story":1,"version":"svoi100-roles-v1"}},"dev_after":{"math":0.982778,"story":5.59028},"dev_before":{"math":9.086015,"story":9.05617},"export_wire_bytes":157295305,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"mode":"team","profile":"bench","schema":"svoi100-result-1","seconds":146.31025,"start_step":0,"steady":{"seconds":128.07095,"start":64,"tokens":1835008,"tokens_s":14328.06},"steps":512,"tip":"0dd119df2b5c3ee6d9c77e76567f145f0878c1f58e60813733ba4b3e65f6c734","tokens":2097152,"tokens_s":14333.6,"transport":"loopback","workers":[{"base":"19fe8531e624b643fa982ab281dfda4aa2c4ff883e706c0b88d0ef7eeaf39bcc","curve":[{"dev":{"story":7.012372},"seconds":18.2393,"step":64},{"dev":{"story":6.511908},"seconds":36.447445,"step":128},{"dev":{"story":6.269008},"seconds":54.657644,"step":192},{"dev":{"story":6.054364},"seconds":72.902495,"step":256},{"dev":{"story":5.873629},"seconds":91.23646,"step":320},{"dev":{"story":5.739167},"seconds":109.585885,"step":384},{"dev":{"story":5.646413},"seconds":127.87271,"step":448},{"dev":{"story":5.59028},"seconds":146.31025,"step":512}],"dev":{"story":5.59028},"dev_s":4.027226,"exchange_s":2.199317,"full_wall_s":148.478234,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":5.772097,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":60678400,"profile":"bench","rank":0,"received":90774525,"resume":0,"role":"story","rounds":8,"run_tokens":1048576,"save_s":0.003393,"sent":90774540,"setup_s":2.109132,"start_dev":{"story":9.05617},"step":512,"tip":"0dd119df2b5c3ee6d9c77e76567f145f0878c1f58e60813733ba4b3e65f6c734","train_s":140.079613,"wall_s":146.31025,"warm":{"dev":{"story":7.012372},"dev_s":0.503179,"exchange_s":0.280104,"loss":7.409647,"received":11346811,"rounds":1,"run_tokens":131072,"save_s":0.000378,"sent":11346813,"step":64,"tip":"3dd54d17faa8445c92db821383ead8608c32c6679ddd161ee167b308ccc90626","train_s":17.455622,"wall_s":18.2393}},{"base":"19fe8531e624b643fa982ab281dfda4aa2c4ff883e706c0b88d0ef7eeaf39bcc","curve":[{"dev":{"math":1.629852},"seconds":18.239296,"step":64},{"dev":{"math":1.271436},"seconds":36.447437,"step":128},{"dev":{"math":1.148488},"seconds":54.657616,"step":192},{"dev":{"math":1.078532},"seconds":72.902475,"step":256},{"dev":{"math":1.052233},"seconds":91.236491,"step":320},{"dev":{"math":1.019545},"seconds":109.585876,"step":384},{"dev":{"math":0.991359},"seconds":127.872703,"step":448},{"dev":{"math":0.982778},"seconds":146.310244,"step":512}],"dev":{"math":0.982778},"dev_s":4.021406,"exchange_s":2.401639,"full_wall_s":148.473643,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":1.34115,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":60678400,"profile":"bench","rank":1,"received":90774540,"resume":0,"role":"math","rounds":8,"run_tokens":1048576,"save_s":0.003267,"sent":90774525,"setup_s":2.109206,"start_dev":{"math":9.086015},"step":512,"tip":"0dd119df2b5c3ee6d9c77e76567f145f0878c1f58e60813733ba4b3e65f6c734","train_s":139.883212,"wall_s":146.310244,"warm":{"dev":{"math":1.629852},"dev_s":0.498243,"exchange_s":0.264294,"loss":3.164032,"received":11346813,"rounds":1,"run_tokens":131072,"save_s":0.000391,"sent":11346811,"step":64,"tip":"3dd54d17faa8445c92db821383ead8608c32c6679ddd161ee167b308ccc90626","train_s":17.476358,"wall_s":18.239296}}]},"quick":{"app_bytes":0,"assembly_s":0,"base":"e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2","contract":{"corpus":{"input":"offline_smoke_only","parts":{"math.dev":{"documents":400,"sha256":"babb5373852c5cb133cc446e0c00a101c4c90e3bbcb5d301d6461427a393d194","tokens":6896},"math.test":{"documents":100,"sha256":"fe56b8c278366f617dc4fa93283b355d3bea1b729ba1e6949af918bb7f411f5c","tokens":1736},"math.train":{"documents":12800,"sha256":"0bb45a1fbe3574a36f0394ab2aa06eb26983cd7452005fd7032d0980bab45de1","tokens":219904},"story.dev":{"documents":288,"sha256":"23be5614abc1af920efdc08ed5d5948569b572de3a19605f30ab80685c32f976","tokens":3456},"story.test":{"documents":72,"sha256":"a06b22155b5f94021ff7bb9a9d2b4e3a950b69d901d2e1bfff398bb09ade18dd","tokens":900},"story.train":{"documents":9216,"sha256":"c6a1770f020194d5d7b2b1551951c70853a9bd189a5e2ec7b44f30508ac2e2cd","tokens":110592}},"tokenizer_sha256":"36a3895f0e0290cbd9ce1199e66e2fd594a31364390ed978142bf5f763808a5d","vocab":7744},"profile":"probe","protocol":"svoi100-v1","recipe":{"answer_weight":10.0,"checkpoint_every":0,"codec":"int4","eval_every":8,"interval":8,"math_batch":8,"model":{"depth":10,"digit_positions":true,"dim":640,"heads":10,"hidden":2048,"length":256,"vocab":7744},"momentum":0.0,"outer_lr":1.0,"peak":0.00055,"ramp":0,"seed":2701,"stages":[],"steps":32,"story_batch":8,"val_tokens":2048,"warmup":8}},"dev_after":{"math":1.402932,"story":2.653867},"dev_before":{"math":9.084347,"story":8.994156},"export_wire_bytes":0,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"mode":"solo","profile":"probe","schema":"svoi100-result-1","seconds":12.049422,"start_step":0,"steady":{"seconds":8.917292,"start":8,"tokens":98304,"tokens_s":11023.97},"steps":32,"tip":"d669fdf987a53f2236dd917510cbc47e08ada551713932482cd9731109020d3f","tokens":131072,"tokens_s":10877.87,"transport":"local","workers":[{"base":"e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2","curve":[{"dev":{"math":4.713304,"story":5.500632},"seconds":3.13213,"step":8},{"dev":{"math":1.998756,"story":2.887626},"seconds":6.12415,"step":16},{"dev":{"math":1.471886,"story":2.78088},"seconds":9.072765,"step":24},{"dev":{"math":1.402932,"story":2.653867},"seconds":12.049422,"step":32}],"dev":{"math":1.402932,"story":2.653867},"dev_s":0.632884,"exchange_s":0.0,"full_wall_s":14.107551,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":1.049275,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":100000000,"profile":"probe","rank":0,"received":0,"resume":0,"role":"joint","rounds":0,"run_tokens":131072,"save_s":0.00145,"sent":0,"setup_s":2.057623,"start_dev":{"math":9.084347,"story":8.994156},"step":32,"tip":"d669fdf987a53f2236dd917510cbc47e08ada551713932482cd9731109020d3f","train_s":10.760403,"wall_s":12.049422,"warm":{"dev":{"math":4.713304,"story":5.500632},"dev_s":0.152684,"exchange_s":0.0,"loss":6.013554,"received":0,"rounds":0,"run_tokens":32768,"save_s":0.00035,"sent":0,"step":8,"tip":"aa636f15906c95cc3dcc4ceb90b056130290fbc1e3c6169b682693d74a30b163","train_s":2.801903,"wall_s":3.13213}}]},"near":{"app_bytes":90774496,"assembly_s":0.000365,"base":"e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2","contract":{"corpus":{"input":"offline_smoke_only","parts":{"math.dev":{"documents":400,"sha256":"babb5373852c5cb133cc446e0c00a101c4c90e3bbcb5d301d6461427a393d194","tokens":6896},"math.test":{"documents":100,"sha256":"fe56b8c278366f617dc4fa93283b355d3bea1b729ba1e6949af918bb7f411f5c","tokens":1736},"math.train":{"documents":12800,"sha256":"0bb45a1fbe3574a36f0394ab2aa06eb26983cd7452005fd7032d0980bab45de1","tokens":219904},"story.dev":{"documents":288,"sha256":"23be5614abc1af920efdc08ed5d5948569b572de3a19605f30ab80685c32f976","tokens":3456},"story.test":{"documents":72,"sha256":"a06b22155b5f94021ff7bb9a9d2b4e3a950b69d901d2e1bfff398bb09ade18dd","tokens":900},"story.train":{"documents":9216,"sha256":"c6a1770f020194d5d7b2b1551951c70853a9bd189a5e2ec7b44f30508ac2e2cd","tokens":110592}},"tokenizer_sha256":"36a3895f0e0290cbd9ce1199e66e2fd594a31364390ed978142bf5f763808a5d","vocab":7744},"profile":"probe","protocol":"svoi100-v1","recipe":{"answer_weight":10.0,"checkpoint_every":0,"codec":"int4","eval_every":8,"interval":8,"math_batch":8,"model":{"depth":10,"digit_positions":true,"dim":640,"heads":10,"hidden":2048,"length":256,"vocab":7744},"momentum":0.0,"outer_lr":1.0,"peak":0.00055,"ramp":0,"seed":2701,"stages":[],"steps":32,"story_batch":8,"val_tokens":2048,"warmup":8},"replicas":{"math":1,"story":1,"version":"svoi100-roles-v1"}},"dev_after":{"math":1.598142,"story":2.74266},"dev_before":{"math":9.084347,"story":8.994156},"export_wire_bytes":0,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"mode":"team","profile":"probe","schema":"svoi100-result-1","seconds":11.814324,"start_step":0,"steady":{"seconds":8.644643,"start":8,"tokens":98304,"tokens_s":11371.67},"steps":32,"tip":"b52387fb25b9d65afe5b72cc709fbec7e7eb75d1a2a619a1c98f0fd85bc940cd","tokens":131072,"tokens_s":11094.33,"transport":"loopback","workers":[{"base":"e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2","curve":[{"dev":{"story":4.739485},"seconds":3.169625,"step":8},{"dev":{"story":2.978669},"seconds":6.0362,"step":16},{"dev":{"story":2.787846},"seconds":8.922088,"step":24},{"dev":{"story":2.74266},"seconds":11.814268,"step":32}],"dev":{"story":2.74266},"dev_s":0.543485,"exchange_s":1.854668,"full_wall_s":13.870228,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":0.385562,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":60678400,"profile":"probe","rank":0,"received":45387244,"resume":0,"role":"story","rounds":4,"run_tokens":65536,"save_s":0.001653,"sent":45387252,"setup_s":2.054071,"start_dev":{"story":8.994156},"step":32,"tip":"b52387fb25b9d65afe5b72cc709fbec7e7eb75d1a2a619a1c98f0fd85bc940cd","train_s":9.412306,"wall_s":11.814268,"warm":{"dev":{"story":4.739485},"dev_s":0.132107,"exchange_s":1.016692,"loss":5.627312,"received":11346807,"rounds":1,"run_tokens":16384,"save_s":0.000486,"sent":11346810,"step":8,"tip":"99bedc8dd8f8ef02033e6b6dff9e47291a48c37aef48fd3a0ea98874e565a80f","train_s":2.020321,"wall_s":3.169625}},{"base":"e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2","curve":[{"dev":{"math":4.21334},"seconds":3.169776,"step":8},{"dev":{"math":2.176429},"seconds":6.036353,"step":16},{"dev":{"math":1.621244},"seconds":8.922239,"step":24},{"dev":{"math":1.598142},"seconds":11.814324,"step":32}],"dev":{"math":1.598142},"dev_s":0.542397,"exchange_s":1.065012,"full_wall_s":13.869763,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":1.901819,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":60678400,"profile":"probe","rank":1,"received":45387252,"resume":0,"role":"math","rounds":4,"run_tokens":65536,"save_s":0.001746,"sent":45387244,"setup_s":2.054101,"start_dev":{"math":9.084347},"step":32,"tip":"b52387fb25b9d65afe5b72cc709fbec7e7eb75d1a2a619a1c98f0fd85bc940cd","train_s":10.20479,"wall_s":11.814324,"warm":{"dev":{"math":4.21334},"dev_s":0.139229,"exchange_s":0.281122,"loss":5.911801,"received":11346810,"rounds":1,"run_tokens":16384,"save_s":0.000458,"sent":11346807,"step":8,"tip":"99bedc8dd8f8ef02033e6b6dff9e47291a48c37aef48fd3a0ea98874e565a80f","train_s":2.748951,"wall_s":3.169776}}]},"shaped":{"app_bytes":90774497,"assembly_s":0.050174,"base":"e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2","contract":{"corpus":{"input":"offline_smoke_only","parts":{"math.dev":{"documents":400,"sha256":"babb5373852c5cb133cc446e0c00a101c4c90e3bbcb5d301d6461427a393d194","tokens":6896},"math.test":{"documents":100,"sha256":"fe56b8c278366f617dc4fa93283b355d3bea1b729ba1e6949af918bb7f411f5c","tokens":1736},"math.train":{"documents":12800,"sha256":"0bb45a1fbe3574a36f0394ab2aa06eb26983cd7452005fd7032d0980bab45de1","tokens":219904},"story.dev":{"documents":288,"sha256":"23be5614abc1af920efdc08ed5d5948569b572de3a19605f30ab80685c32f976","tokens":3456},"story.test":{"documents":72,"sha256":"a06b22155b5f94021ff7bb9a9d2b4e3a950b69d901d2e1bfff398bb09ade18dd","tokens":900},"story.train":{"documents":9216,"sha256":"c6a1770f020194d5d7b2b1551951c70853a9bd189a5e2ec7b44f30508ac2e2cd","tokens":110592}},"tokenizer_sha256":"36a3895f0e0290cbd9ce1199e66e2fd594a31364390ed978142bf5f763808a5d","vocab":7744},"profile":"probe","protocol":"svoi100-v1","recipe":{"answer_weight":10.0,"checkpoint_every":0,"codec":"int4","eval_every":8,"interval":8,"math_batch":8,"model":{"depth":10,"digit_positions":true,"dim":640,"heads":10,"hidden":2048,"length":256,"vocab":7744},"momentum":0.0,"outer_lr":1.0,"peak":0.00055,"ramp":0,"seed":2701,"stages":[],"steps":32,"story_batch":8,"val_tokens":2048,"warmup":8},"replicas":{"math":1,"story":1,"version":"svoi100-roles-v1"}},"dev_after":{"math":1.598149,"story":2.748899},"dev_before":{"math":9.084347,"story":8.994156},"export_wire_bytes":0,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"mode":"team","profile":"probe","schema":"svoi100-result-1","seconds":30.573678,"start_step":0,"steady":{"seconds":22.832798,"start":8,"tokens":98304,"tokens_s":4305.39},"steps":32,"tip":"481f08625fc550ea65985772474dfe6a07d36e0200d13f812a46d5d826c5ee04","tokens":131072,"tokens_s":4287.09,"transport":"loopback-shaped","workers":[{"base":"e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2","curve":[{"dev":{"story":4.740241},"seconds":7.74088,"step":8},{"dev":{"story":2.977611},"seconds":15.342142,"step":16},{"dev":{"story":2.78893},"seconds":22.950211,"step":24},{"dev":{"story":2.748899},"seconds":30.573678,"step":32}],"dev":{"story":2.748899},"dev_s":0.589738,"exchange_s":19.99635,"full_wall_s":32.627832,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":0.385705,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":60678400,"profile":"probe","rank":0,"received":45387245,"resume":0,"role":"story","rounds":4,"run_tokens":65536,"save_s":0.002326,"sent":45387252,"setup_s":2.002654,"simulation":{"mbps":20.0,"rtt_ms":80.0},"start_dev":{"story":8.994156},"step":32,"tip":"481f08625fc550ea65985772474dfe6a07d36e0200d13f812a46d5d826c5ee04","train_s":9.984677,"wall_s":30.573678,"warm":{"dev":{"story":4.740241},"dev_s":0.14927,"exchange_s":5.055868,"loss":5.626915,"received":11346808,"rounds":1,"run_tokens":16384,"save_s":0.00084,"sent":11346810,"step":8,"tip":"dc77addfc8e021ae5eaa5e7adf50f065f12e1952fef6600e93ec0365b8ff31b1","train_s":2.534886,"wall_s":7.74088}},{"base":"e24f25f55f75be4804dcd981faca09e38590b5e2ee3277898698a0e97c6b18d2","curve":[{"dev":{"math":4.213148},"seconds":7.740863,"step":8},{"dev":{"math":2.176833},"seconds":15.342124,"step":16},{"dev":{"math":1.621628},"seconds":22.95018,"step":24},{"dev":{"math":1.598149},"seconds":30.5736,"step":32}],"dev":{"math":1.598149},"dev_s":0.613053,"exchange_s":19.827303,"full_wall_s":32.627954,"initial":{"expert":"f18ad8153e9d9dbf5323c0baad3e59dc12a45c11b0b452507edde57db87736ba","shared":"2f64a80a10167c77d52453f97b9ed58438f16110ce20a4171ee2c706ebf95d84"},"loss":1.902,"machine":{"device":"mps","machine":"arm64","precision":"bf16+fp32","python":"3.12.16","system":"Darwin","threads":4,"torch":"2.8.0"},"parameters":60678400,"profile":"probe","rank":1,"received":45387252,"resume":0,"role":"math","rounds":4,"run_tokens":65536,"save_s":0.002323,"sent":45387245,"setup_s":2.002823,"simulation":{"mbps":20.0,"rtt_ms":80.0},"start_dev":{"math":9.084347},"step":32,"tip":"481f08625fc550ea65985772474dfe6a07d36e0200d13f812a46d5d826c5ee04","train_s":10.128374,"wall_s":30.5736,"warm":{"dev":{"math":4.213148},"dev_s":0.149953,"exchange_s":4.990055,"loss":5.911711,"received":11346810,"rounds":1,"run_tokens":16384,"save_s":0.000671,"sent":11346808,"step":8,"tip":"dc77addfc8e021ae5eaa5e7adf50f065f12e1952fef6600e93ec0365b8ff31b1","train_s":2.600165,"wall_s":7.740863}}]}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const text=(el,value)=>$(el).textContent=value;
+const fmt=(n,d=0)=>n.toLocaleString("ru-RU",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sec=n=>fmt(n,n<10?2:1)+" с";
+const mb=n=>n>=1e9?fmt(n/1e9,2)+" ГБ":fmt(n/1e6,n<1e7?2:1)+" МБ";
+const device=w=>({mps:"GPU Apple",cpu:"CPU",cuda:"GPU NVIDIA"})[w.machine.device]||"другое";
+const roles={story:"Рассказы",math:"Задачи"};
+const examples=JSON.parse($("examples").textContent);
+const cases={mixed:["solo","cpu"],shared:["solo","metal"],near:["quick","near"],limited:["quick","shaped"]};
+const check=(condition,message)=>{if(!condition)throw Error(message||"Проверьте, что загружены файлы report.json одного непрерывного запуска и его контроля.")};
+let solo,group,domain="story";
+function validate(r){
+  const pos=x=>Number.isFinite(x)&&x>0;
+  const nonneg=x=>Number.isFinite(x)&&x>=0;
+  check(r.schema==="svoi100-result-1"&&["solo","team"].includes(r.mode),"Нужны исходные файлы report.json, созданные командами host и solo.");
+  check(["smoke","probe","bench","train"].includes(r.profile)&&r.start_step===0,"Загрузите полные отчёты без возобновления.");
+  check(["base","tip"].every(k=>/^[a-f0-9]{64}$/.test(r[k]))&&["shared","expert"].every(k=>/^[a-f0-9]{64}$/.test(r.initial[k])));
+  check(Number.isSafeInteger(r.tokens)&&r.tokens>0&&pos(r.seconds)&&nonneg(r.app_bytes)&&nonneg(r.assembly_s)&&nonneg(r.export_wire_bytes));
+  const ww=r.workers;
+  check(Array.isArray(ww)&&(r.mode==="solo"?ww.length===1:ww.length>=2&&ww.length<=4));
+  for (const [i,w] of ww.entries()){
+    check(w.rank===i&&w.resume===0&&w.base===r.base&&w.tip===r.tip&&w.step===r.steps&&w.profile===r.profile);
+    check(w.initial.shared===r.initial.shared&&w.initial.expert===r.initial.expert);
+    check(w.role==="joint"?r.mode==="solo":r.mode==="team"&&["math","story"].includes(w.role));
+    check(pos(w.run_tokens)&&pos(w.train_s)&&pos(w.wall_s)&&nonneg(w.exchange_s)&&w.train_s+w.exchange_s<=w.wall_s+.001);
+    check(nonneg(w.setup_s)&&pos(w.full_wall_s)&&w.full_wall_s+.001>=w.setup_s+w.wall_s&&Number.isSafeInteger(w.rounds));
+    check(Array.isArray(w.curve)&&w.curve.length>0&&w.curve.length<=1024&&w.curve.at(-1).step===r.steps);
+    check(["mps","cpu","cuda"].includes(w.machine.device));
+    let before=0;
+    for(const c of w.curve){check(Number.isSafeInteger(c.step)&&c.step>before&&pos(c.seconds));before=c.step}
+  }
+  check(Math.max(...ww.map(w=>w.wall_s))===r.seconds&&ww.reduce((n,w)=>n+w.run_tokens,0)===r.tokens);
+  check(ww.reduce((n,w)=>n+w.sent,0)===r.app_bytes&&ww.reduce((n,w)=>n+w.received,0)===r.app_bytes);
+  for (const role of ["story","math"]){
+    const c=curve(r,role);
+    check(c.length===ww[0].curve.length&&c.every(p=>pos(p.y)&&p.y<50)&&r.dev_after[role]===c.at(-1).y);
+  }
+  return r;
+}
+function curve(r,d){
+  const owner=r.workers.find(w=>w.role===d||w.role==="joint");
+  return owner.curve.map(el=>({x:el.step,y:el.dev[d]}));
+}
+function pick(reports){
+  check(reports.length>=2&&reports.length<=9,"Выберите одновременно отчёт группы и от одного до восьми одиночных отчётов.");
+  reports.forEach(validate);
+  const teams=reports.filter(x=>x.mode==="team"),singles=reports.filter(x=>x.mode==="solo");
+  check(teams.length===1&&singles.length>0,"Нужен один отчёт группы и хотя бы один одиночный.");
+  const t=teams[0];
+  for(const s of singles){
+    check(["base","steps","profile","tokens"].every(k=>s[k]===t[k])&&t.initial.shared===s.initial.shared&&t.initial.expert===s.initial.expert,"Не совпадают профиль, данные, начальные веса или число токенов.");
+    check(JSON.stringify(curve(s,"math").map(p=>p.x))===JSON.stringify(curve(t,"math").map(p=>p.x)),"Графики имеют разные шаги проверки.");
+  }
+  return [singles.sort((a,b)=>a.seconds-b.seconds)[0],t];
+}
+function drawChart(){
+  const svg=$("chart");svg.replaceChildren();
+  const draw=(name,attr,content,parent=svg)=>{
+    const el=document.createElementNS("http://www.w3.org/2000/svg",name);
+    for(const [key,value] of Object.entries(attr))el.setAttribute(key,value);
+    if(content!==undefined)el.textContent=content;
+    parent.append(el);return el
+  };
+  const sets=[curve(solo,domain),curve(group,domain)],all=sets.flat().map(p=>p.y);
+  const min=Math.max(0,Math.floor(Math.min(...all)*5)/5-.1);
+  const max=Math.ceil(Math.max(...all)*5)/5+.1;
+  const a=sets[0][0].x,b=solo.steps;
+  const x=n=>48+(n-a)/Math.max(1,b-a)*437,y=n=>15+(max-n)/(max-min)*168;
+  for(let i=0;i<5;i++){
+    const v=min+(max-min)*i/4;
+    draw("line",{x1:48,x2:485,y1:y(v),y2:y(v),stroke:"#dce4df","stroke-dasharray":i?"4 3":"0"});
+    draw("text",{x:39,y:y(v)+4,"text-anchor":"end"},fmt(v,2));
+  }
+  const stride=Math.max(1,Math.ceil((sets[0].length-1)/5));
+  sets[0].forEach((p,i)=>{
+    const last=sets[0].length-1;
+    if(i===last||i%stride===0&&last-i>=Math.max(1,Math.floor(stride/2))){
+      draw("text",{x:x(p.x),y:208,"text-anchor":"middle"},fmt(p.x));
+    }
+  });
+  sets.forEach((s,i)=>{
+    const color=i?"#00695b":"#466ca6";
+    draw("polyline",{points:s.map(p=>x(p.x)+","+y(p.y)).join(" "),fill:"none",stroke:color,"stroke-width":3,"stroke-linejoin":"round","stroke-linecap":"round"});
+    for(const p of s){
+      const dot=draw("circle",{cx:x(p.x),cy:y(p.y),r:s.length<=24?4.7:2.5,stroke:"white","stroke-width":1.5,fill:color});
+      draw("title",{},(i?"Вместе":"Один")+" · шаг "+p.x+" · "+fmt(p.y,5),dot)
+    }
+  });
+  const val=sets.map(s=>s.at(-1).y),diff=val[1]-val[0];
+  text("quality","Последний шаг · один "+fmt(val[0],3)+" · вместе "+fmt(val[1],3)+". Разница "+(diff>0?"+":"")+fmt(diff,3)+".");
+  const thresholds={bench:[5.8,1.1],train:[3,.9]}[solo.profile];
+  if(thresholds){
+    const first=r=>{
+      const s=curve(r,"story"),m=curve(r,"math");
+      const j=s.findIndex((p,i)=>p.y<=thresholds[0]&&m[i].y<=thresholds[1]);
+      return j<0?null:Math.max(...r.workers.map(w=>w.curve[j].seconds));
+    };
+    const a=first(solo),b=first(group);
+    const msg=a&&b?"Один — "+sec(a)+", вместе — "+sec(b)+" ("+fmt(a/b,3)+"×).":"Не все достигли обоих порогов за время опыта.";
+    make($("quality"),"p","sub","Время до потерь ≤ "+fmt(thresholds[0],2)+" на рассказах и ≤ "+fmt(thresholds[1],2)+" на задачах. "+msg);
+  }
+  text("devCaption",["probe","smoke"].includes(solo.profile)?"Шаги на повторяющихся примерах. Для оценки качества не подходят.":"По горизонтали — шаги. Потери в натах на токен, ниже лучше.");
+  for(const d of ["story","math"]){$(d).classList.toggle("on",domain===d);$(d).setAttribute("aria-pressed",String(domain===d))}
+}
+function make(parent,tag,cls,value){
+  const el=document.createElement(tag);el.className=cls;
+  if(value!==undefined)el.textContent=value;
+  parent.append(el);return el
+}
+function full(r){return Math.max(...r.workers.map(w=>w.full_wall_s-w.setup_s))+r.assembly_s}
+function render(reports,custom=false){
+  [solo,group]=pick(reports);
+  $("alert").hidden=true;
+  const r=solo.seconds/group.seconds, diff=group.seconds-solo.seconds;
+  const w=group.workers,critical=w.reduce((x,y)=>x.train_s>y.train_s?x:y);
+  const longest=Math.max(solo.seconds,group.seconds);
+  const route=({"loopback":"локальный адрес","loopback-shaped":"имитация канала",overlay:"сетевой адрес"})[group.transport]||"маршрут не указан";
+  text("sample",custom?"Свои файлы · "+route:"Один Mac · "+(group.transport==="loopback-shaped"?"имитация канала":"локальные процессы"));
+  text("topLabel",group.profile+" · скорость группы к контролю");
+  text("ratio",fmt(r,3)+"×");
+  $("ratio").style.color=r>=1?"#9becba":"#ffc69d";
+  text("change",Math.abs(r-1)<.0005?"Скорости совпадают":"Вместе на "+fmt(Math.abs(r-1)*100,1)+"% "+(r>=1?"быстрее":"медленнее"));
+  text("explain","При "+fmt(group.tokens)+" токенах "+(diff>0?"группа потратила на "+sec(diff)+" больше.":"экономия составила "+sec(-diff)+".")+(custom?" Одиночных отчётов в сравнении — "+(reports.length-1)+".":" Один запуск на вариант."));
+  text("soloLabel","Один процесс · "+device(solo.workers[0]));
+  text("teamLabel","Вместе · "+w.map(device).join(" + "));
+  text("soloTime",sec(solo.seconds));text("teamTime",sec(group.seconds));
+  $("soloFill").style.width=(solo.seconds/longest*100)+"%";$("teamFill").style.width=(group.seconds/longest*100)+"%";
+  text("metanote","Длина полосы показывает время цикла с проверками и обменом. Подготовка и финальная сборка исключены.");
+  text("rateSolo",fmt(solo.tokens/solo.seconds));text("rateTeam",fmt(group.tokens/group.seconds));
+  text("wire",mb(group.app_bytes));text("wireDetail","раундов обмена — "+w[0].rounds);
+  text("exportRatio",group.profile==="probe"?"Без сборки":fmt(full(solo)/full(group),3)+"×");
+  text("exportDetail",group.profile==="probe"?"только пробный замер":"экспорт "+mb(group.export_wire_bytes));
+  const workers=$("workers");workers.replaceChildren();
+  for(const node of w){
+    const worker=make(workers,"div","worker"),name=make(worker,"div","name");
+    make(name,"span","",node.rank+" · "+roles[node.role]);make(name,"span","",device(node));
+    const segments=make(worker,"div","segments");
+    const more=Math.max(0,node.wall_s-node.train_s-node.exchange_s);
+    for(const [key,num] of [["group",node.train_s],["waiting",node.exchange_s],["dev",more]]){
+      const seg=make(segments,"div",key);seg.style.width=num/group.seconds*100+"%";seg.title=sec(num);
+    }
+    make(worker,"div","parts",sec(node.train_s)+" вычислений · "+sec(node.exchange_s)+" обмена · "+sec(more)+" прочего");
+  }
+  const limit=solo.seconds/critical.train_s;
+  text("critical","Дольше всех считал участник "+critical.rank+". При его темпе даже без накладных расходов предел ускорения — "+fmt(limit,2)+"×.");
+  drawChart();setRates();
+}
+function setRates(){
+  const rate=arr=>Math.max(1,Math.round(arr.reduce((tot,w)=>tot+w.run_tokens,0)/Math.max(...arr.map(w=>w.train_s))));
+  $("baseRate").value=rate(solo.workers);
+  $("hostRate").value=rate(group.workers.filter(w=>w.role==="story"));
+  $("guestRate").value=rate(group.workers.filter(w=>w.role==="math"));
+  const sim=group.workers[0].simulation;
+  $("mbps").value=sim&&sim.mbps?sim.mbps:50;$("delay").value=sim?sim.rtt_ms:50;
+  $("include").checked=false;
+  calculate();
+}
+function calculate(){
+  const [a,b,c,mbps,rtt]=["hostRate","guestRate","baseRate","mbps","delay"].map(k=>Number($(k).value));
+  text("mbpsVal",fmt(mbps));text("delayVal",fmt(rtt));
+  if(![a,b,c].every(x=>Number.isFinite(x)&&x>=1&&x<=9999999)){
+    text("forecast","—");text("forecastNote","Укажите положительную скорость для каждого компьютера и контроля.");return;
+  }
+  const final=$("include").checked,n=2097152,alone=n/c,compute=n/2/Math.min(a,b);
+  const nbits=8*(8*11345800+(final?157286400:0))/1e6,latency=(8*3+(final?1:0))*rtt/2000;
+  const wire=nbits/mbps+latency,total=compute+wire,left=alone-compute-latency;
+  const verdict=left>0?"Чтобы опередить контроль, нужен канал быстрее "+fmt(nbits/left,1)+" Мбит/с.":"При этих скоростях и задержке даже очень быстрый канал не даёт выигрыша.";
+  text("forecast",fmt(alone/total,2)+"×");
+  text("forecastNote","Один — "+sec(alone)+". Вдвоём — "+sec(total)+", из них связь займёт "+sec(wire)+". "+verdict);
+}
+function choose(){
+  const key=$("choose").value;
+  if(key!=="loaded")render(cases[key].map(k=>examples[k]));
+  else if(uploaded)render(uploaded,true);
+}
+let uploaded=null;
+$("choose").addEventListener("change",choose);
+for(const id of ["story","math"])$(id).onclick=()=>{domain=id;drawChart()};
+for(const id of ["hostRate","guestRate","baseRate","mbps","delay","include"])$(id).addEventListener("input",calculate);
+$("restore").onclick=setRates;
+$("files").onchange=async e=>{
+  const files=Array.from(e.target.files);e.target.value="";
+  if(!files.length)return;
+  try{
+    check(files.length>=2&&files.length<=9&&files.every(f=>f.size<=2e6),"Выберите одновременно 2–9 отчётов JSON до 2 МБ каждый.");
+    const data=await Promise.all(files.map(async f=>JSON.parse(await f.text())));
+    render(data,true);uploaded=data;
+    if(!$("loadedOption")){const opt=make($("choose"),"option","","Свои отчёты");opt.value="loaded";opt.id="loadedOption"}
+    $("choose").value="loaded";
+  }catch(err){
+    text("alert",err.constructor===Error?err.message:"Неверный формат отчёта. Выберите report.json организатора и одиночные report.json.");
+    $("alert").hidden=false;
+  }
+};
+choose();
+</script>
+</body>
+</html>

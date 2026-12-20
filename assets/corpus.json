@@ -1,0 +1,64 @@
+{
+  "input": {
+    "repo": "limloop/ru_en_story_pairs",
+    "revision": "95a277810fb0034e1d25a2c1257be21659626316",
+    "license": "MIT",
+    "files": {
+      "stories-00000.parquet": "d4889c4b68abb4c648bf1b722a88ed79d460cb80b9c4891e4ccaab1a649b7a52",
+      "stories-00001.parquet": "10eb317a932eaa84dd53fcbe6fffe171c885d912f07319a9bcda6764c732d3be",
+      "stories-00002.parquet": "887dac68c5401a8a7b9dff0cd4cee4319271e2959bde65f2eaa3747656cd1333",
+      "stories-00003.parquet": "ca9fbcfce3a6c552039e392ab02723c30f23b9b36c8b60782ce7e7cc2efd071c",
+      "stories-00004.parquet": "88badc469905d6549a36e2c25d47de07eddaf527768d9e9eba6425b51e40deb6",
+      "stories-00005.parquet": "6bd6f113cafce5ab496fbcbdd10930785bc2c9d179984ecec3ea772384d19b62",
+      "stories-00006.parquet": "3d0b5ed5298316cf3d7834212b1d443818e3ba751a17310293642fe2f64cc3ea",
+      "stories-00007.parquet": "d9e8f2e2c5760819522e5e64d5ef46f722a0780db24ce4844865c0288b10ba17"
+    }
+  },
+  "selection": {
+    "total": 118499,
+    "length_or_genre": 11749,
+    "filter": 1759,
+    "duplicate": 9,
+    "kept": 104982
+  },
+  "vocab": 7744,
+  "tokenizer_sha256": "36a3895f0e0290cbd9ce1199e66e2fd594a31364390ed978142bf5f763808a5d",
+  "parts": {
+    "math.dev": {
+      "documents": 500,
+      "tokens": 10572,
+      "utf8_bytes": 40267,
+      "sha256": "58d05c12a64339715cb11e52517d844ed93b2046c941e6c720a039c190c2afaf"
+    },
+    "story.dev": {
+      "documents": 1024,
+      "tokens": 855419,
+      "utf8_bytes": 5449915,
+      "sha256": "f7600d3c235c619f0ae34d3b92224ef91a9d362f4051ce6bfb5149b0cf961f11"
+    },
+    "math.test": {
+      "documents": 500,
+      "tokens": 10558,
+      "utf8_bytes": 40009,
+      "sha256": "2aff697afb2d1cac7c6c9cc7bec7b8a1162f3d8ccb1a87c512a83937dcfec39c"
+    },
+    "story.test": {
+      "documents": 1024,
+      "tokens": 831924,
+      "utf8_bytes": 5317927,
+      "sha256": "5b1c2a751558cdef1b189c646b5e2fce2315144cc847dee7370929a011f70385"
+    },
+    "math.train": {
+      "documents": 327049,
+      "tokens": 7373283,
+      "utf8_bytes": 31227550,
+      "sha256": "2ec6bad62b57d35b404399ae215a8afa0a13540c615ff583c0e371e301427780"
+    },
+    "story.train": {
+      "documents": 102934,
+      "tokens": 83436117,
+      "utf8_bytes": 532260703,
+      "sha256": "143bdf60493389369483a8d38157e2b2d05c4645fc6639217c86a9d11c3ebb4e"
+    }
+  }
+}

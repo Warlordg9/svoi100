@@ -1,0 +1,5 @@
+torch==2.8.0
+numpy==2.0.2
+tokenizers==0.22.2
+safetensors==0.8.0
+cryptography==51.0.1

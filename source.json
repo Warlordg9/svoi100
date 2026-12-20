@@ -1,0 +1,15 @@
+{
+  "repo": "limloop/ru_en_story_pairs",
+  "revision": "95a277810fb0034e1d25a2c1257be21659626316",
+  "license": "MIT",
+  "files": {
+    "stories-00000.parquet": "d4889c4b68abb4c648bf1b722a88ed79d460cb80b9c4891e4ccaab1a649b7a52",
+    "stories-00001.parquet": "10eb317a932eaa84dd53fcbe6fffe171c885d912f07319a9bcda6764c732d3be",
+    "stories-00002.parquet": "887dac68c5401a8a7b9dff0cd4cee4319271e2959bde65f2eaa3747656cd1333",
+    "stories-00003.parquet": "ca9fbcfce3a6c552039e392ab02723c30f23b9b36c8b60782ce7e7cc2efd071c",
+    "stories-00004.parquet": "88badc469905d6549a36e2c25d47de07eddaf527768d9e9eba6425b51e40deb6",
+    "stories-00005.parquet": "6bd6f113cafce5ab496fbcbdd10930785bc2c9d179984ecec3ea772384d19b62",
+    "stories-00006.parquet": "3d0b5ed5298316cf3d7834212b1d443818e3ba751a17310293642fe2f64cc3ea",
+    "stories-00007.parquet": "d9e8f2e2c5760819522e5e64d5ef46f722a0780db24ce4844865c0288b10ba17"
+  }
+}

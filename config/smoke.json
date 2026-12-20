@@ -1,0 +1,23 @@
+{
+  "model": {
+    "vocab": 7744,
+    "dim": 64,
+    "heads": 2,
+    "depth": 2,
+    "hidden": 128,
+    "length": 64,
+    "digit_positions": true
+  },
+  "steps": 16,
+  "story_batch": 4,
+  "math_batch": 4,
+  "interval": 4,
+  "codec": "int4",
+  "seed": 2701,
+  "peak": 0.001,
+  "warmup": 3,
+  "eval_every": 4,
+  "checkpoint_every": 8,
+  "val_tokens": 512,
+  "answer_weight": 10.0
+}

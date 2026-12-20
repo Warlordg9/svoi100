@@ -1,0 +1,52 @@
+{
+  "schema": "svoi100-comparison-1",
+  "profile": "bench",
+  "tokens": 2097152,
+  "team_tip": "92f3f50ea5ec8b94a45d45736624bc91ad55184d364b0ace9f92272d098bd781",
+  "solo_tip": "a7710063dc9dfd27cfbba09d3b355faf25dd05dc151ecedb528f47f64e2d4710",
+  "transport": "loopback",
+  "solo_reference": 0,
+  "solo_count": 1,
+  "solo_seconds": 173.582967,
+  "team_seconds": 449.562807,
+  "speedup": 0.38612,
+  "throughput_change_pct": -61.39,
+  "saved_seconds": -275.97984,
+  "steady_speedup": 0.38528,
+  "speedup_with_export": 0.38527,
+  "app_bytes": 181549063,
+  "export_bytes": 157295305,
+  "slower_compute_rank": 1,
+  "ceiling_at_measured_rates": 0.39415,
+  "solo_dev": {
+    "math": 0.994689,
+    "story": 5.278886
+  },
+  "team_dev": {
+    "math": 0.982156,
+    "story": 5.518453
+  },
+  "dev_delta": {
+    "math": -0.012533,
+    "story": 0.239567
+  },
+  "limits": {
+    "story": 5.8,
+    "math": 1.1
+  },
+  "first_hit": {
+    "team": {
+      "step": 384,
+      "seconds": 339.025341,
+      "story": 5.679191,
+      "math": 1.023977
+    },
+    "solo": {
+      "step": 320,
+      "seconds": 107.785357,
+      "math": 1.062573,
+      "story": 5.601795
+    }
+  },
+  "time_to_quality_speedup": 0.31793
+}

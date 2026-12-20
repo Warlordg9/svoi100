@@ -1,0 +1,6 @@
+{
+  "steps":6144,"batch":64,"rank":16,"seed":2093,
+  "peak":0.0007,"warmup":180,"eval_every":1024,
+  "prompt_weight":0.7,"train_ffn":true,
+  "extra_rows":160000,"replay_rows":120000
+}

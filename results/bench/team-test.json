@@ -1,0 +1,344 @@
+{
+  "device": "mps",
+  "math": {
+    "far": {
+      "accuracy": 0.0,
+      "by": {
+        "borrow": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 72
+        },
+        "carry": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "form_problem": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "form_symbol": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 105
+        },
+        "form_word": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 195
+        },
+        "no_borrow": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 128
+        },
+        "no_carry": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 115
+        },
+        "op_+": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 205
+        },
+        "op_-": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "op_max": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 50
+        },
+        "op_min": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 45
+        }
+      },
+      "correct": 0,
+      "n": 500
+    },
+    "held": {
+      "accuracy": 0.016,
+      "by": {
+        "borrow": {
+          "accuracy": 0.055556,
+          "correct": 4,
+          "n": 72
+        },
+        "carry": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "form_held": {
+          "accuracy": 0.016,
+          "correct": 8,
+          "n": 500
+        },
+        "no_borrow": {
+          "accuracy": 0.03125,
+          "correct": 4,
+          "n": 128
+        },
+        "no_carry": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 115
+        },
+        "op_+": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 205
+        },
+        "op_-": {
+          "accuracy": 0.04,
+          "correct": 8,
+          "n": 200
+        },
+        "op_max": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 50
+        },
+        "op_min": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 45
+        }
+      },
+      "correct": 8,
+      "n": 500
+    },
+    "long": {
+      "accuracy": 0.0,
+      "by": {
+        "borrow": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 72
+        },
+        "carry": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 90
+        },
+        "form_problem": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "form_symbol": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 105
+        },
+        "form_word": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 195
+        },
+        "no_borrow": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 128
+        },
+        "no_carry": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 115
+        },
+        "op_+": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 205
+        },
+        "op_-": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "op_max": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 50
+        },
+        "op_min": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 45
+        }
+      },
+      "correct": 0,
+      "n": 500
+    },
+    "standard": {
+      "accuracy": 0.032,
+      "by": {
+        "borrow": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 72
+        },
+        "carry": {
+          "accuracy": 0.088889,
+          "correct": 8,
+          "n": 90
+        },
+        "form_problem": {
+          "accuracy": 0.035,
+          "correct": 7,
+          "n": 200
+        },
+        "form_symbol": {
+          "accuracy": 0.028571,
+          "correct": 3,
+          "n": 105
+        },
+        "form_word": {
+          "accuracy": 0.030769,
+          "correct": 6,
+          "n": 195
+        },
+        "no_borrow": {
+          "accuracy": 0.015625,
+          "correct": 2,
+          "n": 128
+        },
+        "no_carry": {
+          "accuracy": 0.026087,
+          "correct": 3,
+          "n": 115
+        },
+        "op_+": {
+          "accuracy": 0.053659,
+          "correct": 11,
+          "n": 205
+        },
+        "op_-": {
+          "accuracy": 0.01,
+          "correct": 2,
+          "n": 200
+        },
+        "op_max": {
+          "accuracy": 0.04,
+          "correct": 2,
+          "n": 50
+        },
+        "op_min": {
+          "accuracy": 0.022222,
+          "correct": 1,
+          "n": 45
+        }
+      },
+      "correct": 16,
+      "n": 500
+    },
+    "wide": {
+      "accuracy": 0.0,
+      "by": {
+        "borrow": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 112
+        },
+        "carry": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 85
+        },
+        "form_problem": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "form_symbol": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 100
+        },
+        "form_word": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "no_borrow": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 88
+        },
+        "no_carry": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 115
+        },
+        "op_+": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "op_-": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 200
+        },
+        "op_max": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 50
+        },
+        "op_min": {
+          "accuracy": 0.0,
+          "correct": 0,
+          "n": 50
+        }
+      },
+      "correct": 0,
+      "n": 500
+    }
+  },
+  "mode": "pair",
+  "nll": {
+    "math": {
+      "nll": 0.983147,
+      "ppl": 2.672854,
+      "swapped_nll": 5.49612,
+      "tokens": 10496
+    },
+    "story": {
+      "nll": 5.661721,
+      "ppl": 287.64318,
+      "swapped_nll": 16.14777,
+      "tokens": 831744
+    }
+  },
+  "routing": {
+    "any_digit_control": {
+      "accuracy": 0.974,
+      "correct": 974,
+      "n": 1000
+    },
+    "math": {
+      "accuracy": 0.998,
+      "correct": 499,
+      "n": 500
+    },
+    "math_and_answer": {
+      "accuracy": 0.032,
+      "correct": 16,
+      "n": 500
+    },
+    "story": {
+      "accuracy": 1.0,
+      "correct": 500,
+      "n": 500
+    }
+  },
+  "split": "test",
+  "tip": "92f3f50ea5ec8b94a45d45736624bc91ad55184d364b0ace9f92272d098bd781"
+}
